@@ -5,3 +5,9 @@ urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
 zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
 requests>=2.34.2 # not directly required, pinned by Snyk to avoid a vulnerability
 pygments>=2.21.0 # not directly required, pinned by Snyk to avoid a vulnerability
+# `docutils` is capped by Sphinx (`docutils<0.23` up to Sphinx 9.1, `<0.24` since 9.2)
+# and Sphinx 9.2 requires Python >= 3.13, so the fixed `docutils` is only
+# installable there - requesting it unconditionally makes these requirements
+# unresolvable on Python <= 3.12 (pip reports `ResolutionImpossible`)
+docutils>=0.23.1; python_version >= "3.13" # not directly required, pinned by Snyk to avoid a vulnerability
+idna>=3.15 # not directly required, pinned by Snyk to avoid a vulnerability
